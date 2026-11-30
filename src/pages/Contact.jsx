@@ -3,6 +3,9 @@ import { toast } from "sonner";
 import { ChevronDown, Instagram, Mail, MapPin, Phone, Send } from "lucide-react";
 import nursery from "../assets/images/nursery-shade.webp";
 import { contact } from "../data/site";
+import PageHeader from "../components/PageHeader";
+import SocialSection from "../components/SocialSection";
+import banner from "../assets/images/banner-contact.webp";
 
 // Messages are delivered by FormSubmit (https://formsubmit.co) to the address below.
 // The first time the form is used, FormSubmit sends an activation email to this
@@ -69,19 +72,18 @@ const Contact = () => {
 
   return (
     <>
-      <section className="pt-10 md:pt-16">
-        <div className="container-page grid gap-6 md:grid-cols-12 md:items-end">
-          <h1 className="text-[2.75rem] font-semibold sm:text-6xl md:col-span-7 lg:text-7xl">Talk to us</h1>
-          <p className="max-w-md text-lg leading-relaxed text-muted md:col-span-5 md:pb-2">
-            Tell us about your land, your crop or your project. We'll get back to you by email or phone.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        title="Talk to us"
+        intro="Tell us about your land, your crop or your project. We'll get back to you by email or phone."
+        image={banner}
+        imageAlt="Mature avocado trees under a blue sky"
+      />
 
-      <section className="py-14 md:py-20">
-        <div className="container-page grid gap-14 lg:grid-cols-12">
-          {/* Form */}
-          <div className="lg:col-span-7">
+      <section className="pb-6 pt-8 md:pt-12">
+        <div className="container-page grid gap-12 lg:grid-cols-12">
+          {/* Form, kept compact */}
+          <div className="rounded-2xl border border-line bg-paper p-6 shadow-sm sm:p-8 lg:col-span-6">
+            <h2 className="mb-6 text-2xl font-semibold">Send us a message</h2>
             {status === "sent" ? (
               <div className="rounded-2xl bg-cream p-8 md:p-10" role="status">
                 <h2 className="text-3xl font-semibold text-canopy-deep">Message sent</h2>
@@ -93,11 +95,11 @@ const Contact = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {/* Hidden field that catches spam bots */}
                 <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Name" required error={errors.name} id="name">
                     <input id="name" type="text" autoComplete="name" value={form.name} onChange={update("name")} className="field" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
                   </Field>
@@ -124,7 +126,7 @@ const Contact = () => {
                 </Field>
 
                 <Field label="Message" required error={errors.message} id="message">
-                  <textarea id="message" rows={6} value={form.message} onChange={update("message")} className="field resize-y" maxLength={2000} placeholder="For example: where the land is, how big it is, and what's on it now." aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
+                  <textarea id="message" rows={4} value={form.message} onChange={update("message")} className="field resize-y" maxLength={2000} placeholder="For example: where the land is, how big it is, and what's on it now." aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
                 </Field>
 
                 {status === "error" && (
@@ -142,7 +144,7 @@ const Contact = () => {
           </div>
 
           {/* Details */}
-          <aside className="lg:col-span-4 lg:col-start-9">
+          <aside className="lg:col-span-5 lg:col-start-8">
             <ul className="divide-y divide-line border-y border-line">
               <Detail icon={Phone} label="Phone" value={contact.phone} href={contact.phoneHref} />
               <Detail icon={Mail} label="Email" value={contact.email} href={`mailto:${contact.email}`} />
@@ -152,12 +154,13 @@ const Contact = () => {
             <img
               src={nursery}
               alt="Avocado seedlings growing under shade net"
-              className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover"
+              className="mt-8 aspect-[16/10] w-full rounded-2xl object-cover"
               loading="lazy"
             />
           </aside>
         </div>
       </section>
+      <SocialSection />
     </>
   );
 };

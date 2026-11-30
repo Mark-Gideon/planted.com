@@ -1,33 +1,30 @@
-import { Award, Leaf, Lightbulb, Users } from "lucide-react";
-import headerImage from "../assets/images/mature-rows.webp";
-import team from "../assets/images/team.webp";
+import headerImage from "../assets/images/banner-about.webp";
+import nursery from "../assets/images/st-nursery.webp";
+import path from "../assets/images/st-path.webp";
+import stRows from "../assets/images/st-rows.webp";
+import stFruitset from "../assets/images/st-fruitset.webp";
+import stPlanted from "../assets/images/st-planted.webp";
+import stHalves from "../assets/images/st-halves.webp";
+import stCanopy from "../assets/images/st-canopy.webp";
+import stWhitewash from "../assets/images/st-whitewash.webp";
+import stEstablish from "../assets/images/st-establish.webp";
+import stRowSky from "../assets/images/st-row-sky.webp";
+import ImageStrip from "../components/ImageStrip";
+import VideoStory from "../components/VideoStory";
 import edwardNursery from "../assets/images/edward-nursery.webp";
 import edward from "../assets/images/edward.webp";
-import walk from "../assets/images/walk.webp";
 import PageHeader from "../components/PageHeader";
 import CallToAction from "../components/CallToAction";
 
-const values = [
-  {
-    icon: Leaf,
-    title: "Sustainability",
-    desc: "Every decision puts the long-term health of the land and careful use of resources first.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Innovation",
-    desc: "We use new technology and fresh thinking where they solve a real problem on the farm.",
-  },
-  {
-    icon: Users,
-    title: "Community",
-    desc: "Our work is built on partnership with the farming communities we serve.",
-  },
-  {
-    icon: Award,
-    title: "Quality",
-    desc: "We hold a high standard in everything, from the advice we give to the fruit that leaves the farm.",
-  },
+const strip = [
+  { src: stRows, alt: "Long rows of avocado trees running to the hills" },
+  { src: stFruitset, alt: "Clusters of young Hass avocados" },
+  { src: stPlanted, alt: "Newly planted trees along drip lines in red soil" },
+  { src: stHalves, alt: "A ripe avocado cut in half" },
+  { src: stCanopy, alt: "Mature avocado trees under a blue sky" },
+  { src: stWhitewash, alt: "Whitewashed trunks along a drip line" },
+  { src: stEstablish, alt: "A young orchard becoming established" },
+  { src: stRowSky, alt: "A row of mature trees under white clouds" },
 ];
 
 const About = () => {
@@ -57,8 +54,8 @@ const About = () => {
             </p>
           </div>
           <figure className="md:col-span-5 md:col-start-8">
-            <img src={team} alt="Three members of the plantED team laughing in a nursery" className="aspect-[3/2] w-full rounded-2xl object-cover" loading="lazy" />
-            <figcaption className="mt-3 text-sm text-muted">The team at work in the nursery.</figcaption>
+            <img src={nursery} alt="Grafted avocado seedlings in nursery bags" className="aspect-[4/5] w-full rounded-2xl object-cover" loading="lazy" />
+            <figcaption className="mt-3 text-sm text-muted">Grafted seedlings in one of our nurseries.</figcaption>
           </figure>
         </div>
       </section>
@@ -67,7 +64,7 @@ const About = () => {
       <section className="bg-canopy py-20 text-paper md:py-28">
         <div className="container-page grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <img src={walk} alt="Two people walking between rows of mature avocado trees" className="aspect-[4/5] w-full rounded-2xl object-cover" loading="lazy" />
+            <img src={path} alt="A grassy path between rows of mature avocado trees" className="aspect-[4/5] w-full rounded-2xl object-cover" loading="lazy" />
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <h2 className="text-4xl font-semibold text-paper sm:text-5xl">Roots of change</h2>
@@ -110,19 +107,19 @@ const About = () => {
         </div>
       </section>
 
-      {/* Values */}
+      {/* The plantED story in three films */}
       <section className="bg-cream py-20 md:py-28">
         <div className="container-page">
-          <h2 className="text-4xl font-semibold sm:text-5xl">What drives us</h2>
-          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {values.map((v) => (
-              <li key={v.title}>
-                <v.icon className="h-7 w-7 text-leaf" strokeWidth={1.6} aria-hidden="true" />
-                <h3 className="mt-4 text-2xl font-semibold">{v.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{v.desc}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <h2 className="text-4xl font-semibold sm:text-5xl md:col-span-7">From bare land to your table</h2>
+            <p className="max-w-md text-lg text-muted md:col-span-5">
+              Three short films follow an orchard from start to finish. Press play to watch full screen; each part runs
+              straight into the next.
+            </p>
+          </div>
+          <div className="mt-12">
+            <VideoStory />
+          </div>
         </div>
       </section>
 
@@ -142,6 +139,11 @@ const About = () => {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Photo strip */}
+      <section className="pb-20 md:pb-28">
+        <ImageStrip items={strip} seconds={80} />
       </section>
 
       <CallToAction />

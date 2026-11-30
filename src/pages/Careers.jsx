@@ -1,28 +1,19 @@
 import { Briefcase, Mail, MapPin } from "lucide-react";
-import team from "../assets/images/team.webp";
+import banner from "../assets/images/banner-careers.webp";
+import PageHeader from "../components/PageHeader";
 import { jobs } from "../data/insights";
 import { contact } from "../data/site";
 import { formatDate } from "./Updates";
 
 const Careers = () => (
   <>
-    <section className="bg-cream pb-16 pt-12 md:pb-20 md:pt-16">
-      <div className="container-page grid gap-10 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-6">
-          <p className="font-display text-lg italic text-canopy">Insights</p>
-          <h1 className="mt-2 text-[2.75rem] font-semibold sm:text-6xl">Careers</h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-            If you care about good orchards and the people who run them, we'd like to hear from you, whether you
-            work in a nursery, in the field or in farm management.
-          </p>
-        </div>
-        <img
-          src={team}
-          alt="Members of the plantED team laughing together in a nursery"
-          className="aspect-[3/2] w-full rounded-2xl object-cover md:col-span-5 md:col-start-8"
-        />
-      </div>
-    </section>
+    <PageHeader
+      eyebrow="Insights"
+      title="Careers"
+      intro="If you care about good orchards and the people who run them, we'd like to hear from you, whether you work in a nursery, in the field or in farm management."
+      image={banner}
+      imageAlt="Rows of mature avocado trees under a blue sky"
+    />
 
     <section className="py-16 md:py-24">
       <div className="container-page max-w-4xl">

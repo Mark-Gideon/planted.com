@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import CallToAction from "../components/CallToAction";
+import PageHeader from "../components/PageHeader";
+import banner from "../assets/images/banner-updates.webp";
 import VideoCard from "../components/VideoCard";
 import { updates, videos } from "../data/insights";
 
@@ -28,17 +30,13 @@ export const UpdateCard = ({ item }) => (
 
 const Updates = () => (
   <>
-    <section className="bg-cream pb-16 pt-12 md:pb-20 md:pt-16">
-      <div className="container-page grid gap-6 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-7">
-          <p className="font-display text-lg italic text-canopy">Insights</p>
-          <h1 className="mt-2 text-[2.75rem] font-semibold sm:text-6xl">Updates</h1>
-        </div>
-        <p className="max-w-md text-lg leading-relaxed text-muted md:col-span-5 md:pb-2">
-          News from our nurseries and orchards, and short videos from the field.
-        </p>
-      </div>
-    </section>
+    <PageHeader
+      eyebrow="Insights"
+      title="Updates"
+      intro="News from our nurseries and orchards, and short videos from the field."
+      image={banner}
+      imageAlt="Mature avocado trees along a grassy row"
+    />
 
     {videos.length > 0 && (
       <section className="py-16 md:py-20">

@@ -97,6 +97,34 @@
   @apply w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-muted/60 transition-colors focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/20;
 }
 
+/* Scrolling image strips */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

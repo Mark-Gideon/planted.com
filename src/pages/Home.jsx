@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
-import heroImage from "../assets/images/hero-orchard.webp";
+import heroImage from "../assets/images/hero-field.webp";
 import edward from "../assets/images/edward.webp";
 import stageNursery from "../assets/images/stage-nursery.webp";
 import stagePlanting from "../assets/images/stage-planting.webp";
@@ -14,7 +14,7 @@ import gTrunks from "../assets/images/g-trunks.webp";
 import gCut from "../assets/images/g-cut.webp";
 import gRoad from "../assets/images/g-road.webp";
 import gCrates from "../assets/images/g-crates.webp";
-import CallToAction from "../components/CallToAction";
+import SocialSection from "../components/SocialSection";
 import Wave from "../components/Wave";
 import VideoCard from "../components/VideoCard";
 import { UpdateCard } from "./Updates";
@@ -70,31 +70,42 @@ const Home = () => {
       <Testimonials />
       <LatestUpdates />
       <Clients />
-      <CallToAction />
+      <SocialSection />
     </>
   );
 };
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (full photo, content set to one side, after Kakuzi) ---------- */
 
 const Hero = () => (
-  <section className="relative overflow-hidden bg-canopy-deep text-paper">
-    <div className="container-page grid items-center gap-12 pb-12 pt-12 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-16">
+  <section className="relative isolate flex min-h-[calc(100svh-80px)] min-h-[600px] items-end overflow-hidden bg-canopy-deep">
+    <img
+      src={heroImage}
+      alt="Rows of green crops stretching to a misty horizon at sunrise"
+      width="1920"
+      height="1080"
+      className="absolute inset-0 -z-10 h-full w-full object-cover"
+      fetchPriority="high"
+    />
+    {/* Light shade at the bottom-left only, so the landscape stays clear */}
+    <div className="absolute inset-0 -z-10 bg-gradient-to-tr from-canopy-deep/70 via-canopy-deep/10 to-transparent" />
+
+    <div className="container-page pb-24 pt-40 sm:pb-28">
       <motion.div
-        className="lg:col-span-5"
-        initial={{ opacity: 0, y: 24 }}
+        className="max-w-xl rounded-[1.75rem] bg-canopy-deep/85 p-7 shadow-2xl shadow-black/20 backdrop-blur-sm sm:p-10"
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease }}
+        transition={{ duration: 0.9, delay: 0.2, ease }}
       >
         <p className="font-display text-lg italic text-lime">Avocado specialists in East Africa</p>
-        <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.05] text-paper sm:text-6xl lg:text-[4.1rem]">
+        <h1 className="mt-3 text-4xl font-semibold leading-[1.08] text-paper sm:text-5xl lg:text-[3.4rem]">
           Avocado orchards, planned and planted to last.
         </h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80">
+        <p className="mt-5 text-lg leading-relaxed text-paper/80">
           plantED raises grafted seedlings, designs orchards and manages planting for estates and farmers across
           Kenya, Rwanda, Tanzania and Uganda.
         </p>
-        <div className="mt-9 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/projects" className="btn-lime">
             See our projects
           </Link>
@@ -103,30 +114,11 @@ const Hero = () => (
           </Link>
         </div>
       </motion.div>
-
-      <motion.div
-        className="relative lg:col-span-7"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.15, ease }}
-      >
-        <img
-          src={heroImage}
-          alt="A row of mature avocado trees under a blue sky"
-          width="1600"
-          height="1200"
-          className="aspect-[4/3] w-full rounded-[2rem] object-cover"
-          fetchPriority="high"
-        />
-        <div className="mt-4 rounded-2xl bg-lime p-5 text-canopy-deep sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs sm:shadow-xl sm:shadow-canopy-deep/30">
-          <p className="font-display text-2xl font-semibold">First fruit in year two</p>
-          <p className="mt-1 text-sm leading-snug text-canopy-deep/80">
-            Grafted Hass and Fuerte, planted at 6 × 4 m with drip irrigation.
-          </p>
-        </div>
-      </motion.div>
     </div>
-    <Wave className="text-paper" />
+
+    <div className="absolute inset-x-0 bottom-0">
+      <Wave className="text-paper" />
+    </div>
   </section>
 );
 

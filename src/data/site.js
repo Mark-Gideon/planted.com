@@ -10,6 +10,16 @@ export const contact = {
 };
 
 // Items with `children` show as a dropdown in the menu.
+// Social media links. Only the ones filled in are shown on the site.
+// Paste the full link to add one, e.g. facebook: "https://www.facebook.com/plantedkenya".
+export const socials = {
+  instagram: "https://www.instagram.com/plantedkenya",
+  facebook: "",
+  tiktok: "",
+  youtube: "",
+  linkedin: "",
+};
+
 export const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },

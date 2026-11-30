@@ -1,5 +1,23 @@
 import { MapPin } from "lucide-react";
-import headerImage from "../assets/images/orchard-panorama.webp";
+import headerImage from "../assets/images/banner-projects.webp";
+import stRows from "../assets/images/st-rows.webp";
+import stYoung from "../assets/images/st-young.webp";
+import stBlue from "../assets/images/st-blue.webp";
+import stPlanted from "../assets/images/st-planted.webp";
+import stEstablish from "../assets/images/st-establish.webp";
+import stFruitset from "../assets/images/st-fruitset.webp";
+import stCanopy from "../assets/images/st-canopy.webp";
+import ImageStrip from "../components/ImageStrip";
+
+const strip = [
+  { src: stPlanted, label: "Planting", alt: "Newly planted trees along drip lines" },
+  { src: stYoung, label: "Year one", alt: "A young avocado orchard on red soil" },
+  { src: stEstablish, label: "Establishment", alt: "Young trees becoming established" },
+  { src: stRows, label: "Mature rows", alt: "Long rows of mature avocado trees" },
+  { src: stFruitset, label: "Fruit set", alt: "Clusters of young Hass avocados" },
+  { src: stBlue, label: "Full canopy", alt: "Mature avocado trees under a blue sky" },
+  { src: stCanopy, label: "Production", alt: "A productive orchard block" },
+];
 import PageHeader from "../components/PageHeader";
 import CallToAction from "../components/CallToAction";
 import { projects } from "../data/content";
@@ -53,6 +71,13 @@ const Projects = () => {
           </article>
         ))}
       </div>
+
+      <section className="pb-20 md:pb-28">
+        <div className="container-page mb-10">
+          <h2 className="text-3xl font-semibold sm:text-4xl">On our sites</h2>
+        </div>
+        <ImageStrip items={strip} seconds={75} reverse />
+      </section>
 
       <CallToAction title="Want to create impact together?" text="Tell us about your land or your programme and we'll take it from there." />
     </>
