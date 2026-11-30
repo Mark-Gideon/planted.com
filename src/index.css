@@ -1,25 +1,30 @@
 @import "tailwindcss";
 
 /*
-  plantED design tokens
-  paper   – daylight through shade net
-  canopy  – mature avocado leaf
-  flesh   – the inside of a ripe avocado
-  murram  – Kenyan red soil, used sparingly for places
+  plantED colour system (v2.1)
+  paper        – clean white page, so the logo sits on its own white
+  cream        – butter-cream bands, the inside of a ripe avocado
+  canopy       – fresh leaf green, the main brand colour
+  canopy-deep  – deep orchard shade, for the hero, footer bar and dark bands
+  lime         – new-growth lime, for highlights and the testimonial frame
+  flesh        – pale lime, for text and accents on dark green
+  murram       – Kenyan red soil, used only for place names
 */
 @theme {
   --font-display: "Bitter", Georgia, serif;
   --font-sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-paper: #f2f3ec;
-  --color-ink: #1b231d;
-  --color-muted: #586259;
-  --color-line: #d3d8c8;
-  --color-canopy: #1f4130;
-  --color-canopy-deep: #132a1f;
-  --color-leaf: #2f6b3f;
-  --color-flesh: #e3eab4;
-  --color-murram: #9c4a2b;
+  --color-paper: #ffffff;
+  --color-cream: #fdf9e3;
+  --color-ink: #1c2a21;
+  --color-muted: #56645a;
+  --color-line: #dfe5d6;
+  --color-canopy: #2c6e45;
+  --color-canopy-deep: #0f3b2c;
+  --color-leaf: #2c7a4b;
+  --color-lime: #93bf3a;
+  --color-flesh: #e6f0bf;
+  --color-murram: #a14e2c;
 }
 
 @layer base {
@@ -70,6 +75,10 @@
 
 @utility btn-primary {
   @apply btn bg-canopy text-paper hover:bg-canopy-deep;
+}
+
+@utility btn-lime {
+  @apply btn bg-lime text-canopy-deep hover:bg-flesh;
 }
 
 @utility btn-light {

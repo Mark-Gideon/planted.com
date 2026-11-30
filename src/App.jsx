@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { Toaster } from "sonner";
 import Navbar from "./components/Navbar";
@@ -10,6 +10,8 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import Updates from "./pages/Updates";
+import Careers from "./pages/Careers";
 import NotFound from "./pages/NotFound";
 
 const App = () => {
@@ -30,6 +32,9 @@ const App = () => {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/insights" element={<Navigate to="/insights/updates" replace />} />
+            <Route path="/insights/updates" element={<Updates />} />
+            <Route path="/insights/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

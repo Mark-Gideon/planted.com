@@ -26,6 +26,7 @@ Upload the contents of `dist/` to the host, the same way as before.
 | --- | --- |
 | Phone, email, Instagram, location | `src/data/site.js` |
 | Services, projects, stats, testimonials, client list | `src/data/content.js` |
+| News updates, videos and job listings | `src/data/insights.js` |
 | Colours and fonts | `src/index.css` (the `@theme` block) |
 | Page layouts | `src/pages/*.jsx` |
 
@@ -49,3 +50,23 @@ The form sends messages through [FormSubmit](https://formsubmit.co) to the email
   - the newsletter box did nothing
 - Accessibility: skip link, visible keyboard focus, labelled form fields with error messages, alt text on images, and reduced motion respected.
 - A 404 page for unknown links.
+
+## Adding phone videos
+
+1. Export the video from your phone as **MP4**. Keep it under about **1 minute and 20 MB**. For a smaller file, use a free tool such as HandBrake with the "Fast 720p30" preset.
+2. Put the file in `public/videos/` (create the folder), e.g. `public/videos/nursery-tour.mp4`.
+3. Add an entry to the `videos` list in `src/data/insights.js` (there's a commented example). Set `vertical: true` for videos filmed upright.
+
+Videos then appear in two places: a **"From the field"** band on the homepage (the first three) and on **Insights → Updates** (all of them). A video only downloads when someone presses play, so it doesn't slow the page down.
+
+For many or long videos, upload them to YouTube instead and ask for an embed version of this section, so the site stays fast.
+
+## v2.1 changes (after reviewing WAO, Kakuzi and avocado.ke)
+
+- Brighter colours: fresh leaf green, deep orchard green, lime highlights and butter-cream bands. The page base is now white.
+- Original logo restored, unchanged, in the menu and footer.
+- Hero rebuilt as a split layout so the photo shows at its real resolution (sharp, no zoom or stretching), with a lime fact card.
+- Wavy section edges, as on WAO.
+- Testimonials in a lime-framed card with dot navigation, as on avocado.ke.
+- New **Insights** menu with **Updates** (news cards and videos) and **Careers** pages, and a "Latest from plantED" news strip on the homepage, as on Kakuzi.
+- Gallery: the blurry aerial photo taken through a plane window was replaced.

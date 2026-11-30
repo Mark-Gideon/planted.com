@@ -27,7 +27,7 @@ const Projects = () => {
                 <img
                   src={p.image}
                   alt={p.imageAlt}
-                  className="aspect-[4/3] w-full rounded-sm object-cover md:sticky md:top-28"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover md:sticky md:top-28"
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               </div>

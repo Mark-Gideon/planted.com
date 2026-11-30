@@ -83,7 +83,7 @@ const Contact = () => {
           {/* Form */}
           <div className="lg:col-span-7">
             {status === "sent" ? (
-              <div className="rounded-sm bg-flesh p-8 md:p-10" role="status">
+              <div className="rounded-2xl bg-cream p-8 md:p-10" role="status">
                 <h2 className="text-3xl font-semibold text-canopy-deep">Message sent</h2>
                 <p className="mt-4 max-w-md text-canopy-deep/80">
                   Thanks for getting in touch. We'll reply to the email address you gave us.
@@ -152,7 +152,7 @@ const Contact = () => {
             <img
               src={nursery}
               alt="Avocado seedlings growing under shade net"
-              className="mt-8 aspect-[4/3] w-full rounded-sm object-cover"
+              className="mt-8 aspect-[4/3] w-full rounded-2xl object-cover"
               loading="lazy"
             />
           </aside>

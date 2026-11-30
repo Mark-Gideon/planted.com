@@ -57,7 +57,7 @@ const About = () => {
             </p>
           </div>
           <figure className="md:col-span-5 md:col-start-8">
-            <img src={team} alt="Three members of the plantED team laughing in a nursery" className="aspect-[3/2] w-full rounded-sm object-cover" loading="lazy" />
+            <img src={team} alt="Three members of the plantED team laughing in a nursery" className="aspect-[3/2] w-full rounded-2xl object-cover" loading="lazy" />
             <figcaption className="mt-3 text-sm text-muted">The team at work in the nursery.</figcaption>
           </figure>
         </div>
@@ -67,7 +67,7 @@ const About = () => {
       <section className="bg-canopy py-20 text-paper md:py-28">
         <div className="container-page grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <img src={walk} alt="Two people walking between rows of mature avocado trees" className="aspect-[4/5] w-full rounded-sm object-cover" loading="lazy" />
+            <img src={walk} alt="Two people walking between rows of mature avocado trees" className="aspect-[4/5] w-full rounded-2xl object-cover" loading="lazy" />
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <h2 className="text-4xl font-semibold text-paper sm:text-5xl">Roots of change</h2>
@@ -111,7 +111,7 @@ const About = () => {
       </section>
 
       {/* Values */}
-      <section className="bg-flesh/50 py-20 md:py-28">
+      <section className="bg-cream py-20 md:py-28">
         <div className="container-page">
           <h2 className="text-4xl font-semibold sm:text-5xl">What drives us</h2>
           <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -130,8 +130,8 @@ const About = () => {
       <section className="py-20 md:py-28">
         <div className="container-page grid gap-12 md:grid-cols-12 md:items-center">
           <div className="grid grid-cols-2 gap-4 md:col-span-6">
-            <img src={edward} alt="Edward Agg-Manning in a plantED nursery" className="aspect-[3/4] w-full rounded-sm object-cover" loading="lazy" />
-            <img src={edwardNursery} alt="Edward Agg-Manning among young avocado trees" className="mt-12 aspect-[3/4] w-full rounded-sm object-cover" loading="lazy" />
+            <img src={edward} alt="Edward Agg-Manning in a plantED nursery" className="aspect-[3/4] w-full rounded-2xl object-cover" loading="lazy" />
+            <img src={edwardNursery} alt="Edward Agg-Manning among young avocado trees" className="mt-12 aspect-[3/4] w-full rounded-2xl object-cover" loading="lazy" />
           </div>
           <div className="md:col-span-5 md:col-start-8">
             <p className="text-sm font-medium text-leaf">Founder and CEO</p>

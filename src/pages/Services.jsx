@@ -45,7 +45,7 @@ const Services = () => {
         <img
           src={fieldRows}
           alt="Young avocado trees in crates lined up across a field before planting"
-          className="aspect-[16/9] w-full rounded-sm object-cover sm:aspect-[21/9]"
+          className="aspect-[16/9] w-full rounded-2xl object-cover sm:aspect-[21/9]"
           loading="lazy"
         />
         <figcaption className="mt-3 text-sm text-muted">Young trees lined up across the field, ready to plant.</figcaption>

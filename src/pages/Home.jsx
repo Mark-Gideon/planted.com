@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import heroImage from "../assets/images/hero-orchard.webp";
 import edward from "../assets/images/edward.webp";
 import stageNursery from "../assets/images/stage-nursery.webp";
@@ -12,9 +12,13 @@ import gFlower from "../assets/images/g-flower.webp";
 import gFruitset from "../assets/images/g-fruitset.webp";
 import gTrunks from "../assets/images/g-trunks.webp";
 import gCut from "../assets/images/g-cut.webp";
-import gAerial from "../assets/images/g-aerial.webp";
+import gRoad from "../assets/images/g-road.webp";
 import gCrates from "../assets/images/g-crates.webp";
 import CallToAction from "../components/CallToAction";
+import Wave from "../components/Wave";
+import VideoCard from "../components/VideoCard";
+import { UpdateCard } from "./Updates";
+import { updates, videos } from "../data/insights";
 import { clients, projects, services, stats, testimonials } from "../data/content";
 
 const stages = [
@@ -55,12 +59,16 @@ const Home = () => {
     <>
       <Hero />
       <Intro />
+      <Wave className="text-canopy" />
       <Journey />
+      <Wave className="text-canopy" flip />
       <ServicesPreview />
       <ProjectsPreview />
       <Gallery />
+      <FieldVideos />
       <Impact />
       <Testimonials />
+      <LatestUpdates />
       <Clients />
       <CallToAction />
     </>
@@ -70,40 +78,24 @@ const Home = () => {
 /* ---------- Hero ---------- */
 
 const Hero = () => (
-  <section className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-canopy-deep">
-    <motion.img
-      src={heroImage}
-      alt="Rows of mature avocado trees running toward distant hills"
-      className="absolute inset-0 -z-10 h-full w-full object-cover"
-      initial={{ scale: 1.08 }}
-      animate={{ scale: 1 }}
-      transition={{ duration: 2.2, ease }}
-      fetchPriority="high"
-    />
-    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canopy-deep via-canopy-deep/55 to-canopy-deep/10" />
-
-    <div className="container-page pb-14 pt-32 md:pb-20">
-      <motion.h1
-        className="max-w-4xl text-[2.6rem] font-semibold leading-[1.05] text-paper sm:text-6xl lg:text-[5.25rem]"
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.2, ease }}
-      >
-        Avocado orchards, planned and planted to last.
-      </motion.h1>
-
+  <section className="relative overflow-hidden bg-canopy-deep text-paper">
+    <div className="container-page grid items-center gap-12 pb-12 pt-12 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-16">
       <motion.div
-        className="mt-8 grid gap-8 md:grid-cols-12 md:items-end"
-        initial={{ opacity: 0, y: 20 }}
+        className="lg:col-span-5"
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.55, ease }}
+        transition={{ duration: 0.8, ease }}
       >
-        <p className="max-w-xl text-lg leading-relaxed text-paper/85 md:col-span-7">
+        <p className="font-display text-lg italic text-lime">Avocado specialists in East Africa</p>
+        <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.05] text-paper sm:text-6xl lg:text-[4.1rem]">
+          Avocado orchards, planned and planted to last.
+        </h1>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-paper/80">
           plantED raises grafted seedlings, designs orchards and manages planting for estates and farmers across
           Kenya, Rwanda, Tanzania and Uganda.
         </p>
-        <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-          <Link to="/projects" className="btn-light">
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link to="/projects" className="btn-lime">
             See our projects
           </Link>
           <Link to="/contact" className="btn-ghost-light">
@@ -111,7 +103,30 @@ const Hero = () => (
           </Link>
         </div>
       </motion.div>
+
+      <motion.div
+        className="relative lg:col-span-7"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.15, ease }}
+      >
+        <img
+          src={heroImage}
+          alt="A row of mature avocado trees under a blue sky"
+          width="1600"
+          height="1200"
+          className="aspect-[4/3] w-full rounded-[2rem] object-cover"
+          fetchPriority="high"
+        />
+        <div className="mt-4 rounded-2xl bg-lime p-5 text-canopy-deep sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs sm:shadow-xl sm:shadow-canopy-deep/30">
+          <p className="font-display text-2xl font-semibold">First fruit in year two</p>
+          <p className="mt-1 text-sm leading-snug text-canopy-deep/80">
+            Grafted Hass and Fuerte, planted at 6 × 4 m with drip irrigation.
+          </p>
+        </div>
+      </motion.div>
     </div>
+    <Wave className="text-paper" />
   </section>
 );
 
@@ -139,7 +154,7 @@ const Intro = () => (
         <img
           src={edward}
           alt="Edward Agg-Manning standing among young avocado trees in a nursery"
-          className="aspect-[4/5] w-full rounded-sm object-cover"
+          className="aspect-[4/5] w-full rounded-2xl object-cover"
           loading="lazy"
         />
         <figcaption className="mt-3 text-sm text-muted">
@@ -169,9 +184,9 @@ const Journey = () => (
           <li key={s.title} className="relative pl-10 md:pl-0">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-flesh ring-4 ring-canopy z-10 md:relative"
+              className="absolute left-0 top-0 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-lime ring-4 ring-canopy z-10 md:relative"
             />
-            <p className="text-sm font-medium text-flesh md:mt-6">
+            <p className="text-sm font-medium text-lime md:mt-6">
               <span className="sr-only">Stage {i + 1}: </span>
               {s.when}
             </p>
@@ -179,7 +194,7 @@ const Journey = () => (
             <img
               src={s.image}
               alt={s.alt}
-              className="mt-5 aspect-[4/5] w-full rounded-sm object-cover"
+              className="mt-5 aspect-[4/5] w-full rounded-2xl object-cover"
               loading="lazy"
             />
             <p className="mt-5 leading-relaxed text-paper/75">{s.text}</p>
@@ -251,7 +266,7 @@ const ProjectsPreview = () => {
 
 const ProjectCard = ({ project, large = false, className = "" }) => (
   <Link to={`/projects#${project.slug}`} className={`group block ${className}`}>
-    <div className="overflow-hidden rounded-sm">
+    <div className="overflow-hidden rounded-2xl">
       <img
         src={project.image}
         alt={project.imageAlt}
@@ -272,7 +287,7 @@ const ProjectCard = ({ project, large = false, className = "" }) => (
 /* ---------- Gallery ---------- */
 
 const gallery = [
-  { src: gAerial, w: 896, h: 883, alt: "An avocado orchard block seen from the air", caption: "An orchard block from the air." },
+  { src: gRoad, w: 1280, h: 960, alt: "Mature avocado rows beside a red murram farm road", caption: "Mature rows along a murram farm road." },
   { src: gFlower, w: 960, h: 1280, alt: "A bee on avocado flowers", caption: "A bee at work. Good pollination sets the crop." },
   { src: gFruitset, w: 1400, h: 1050, alt: "Clusters of young Hass avocados on the tree", caption: "Hass fruit sizing up on the tree." },
   { src: gCut, w: 1100, h: 1467, alt: "A ripe Hass avocado cut in half", caption: "A ripe Hass, ready to eat." },
@@ -281,7 +296,7 @@ const gallery = [
 ];
 
 const Gallery = () => (
-  <section className="bg-flesh/40 py-20 md:py-28">
+  <section className="bg-cream py-20 md:py-28">
     <div className="container-page">
       <div className="grid gap-6 md:grid-cols-12 md:items-end">
         <h2 className="text-4xl font-semibold sm:text-5xl md:col-span-7">In the orchard</h2>
@@ -292,7 +307,7 @@ const Gallery = () => (
       <div className="mt-12 gap-6 sm:columns-2 lg:columns-3">
         {gallery.map((g) => (
           <figure key={g.caption} className="mb-8 break-inside-avoid">
-            <img src={g.src} alt={g.alt} width={g.w} height={g.h} className="h-auto w-full rounded-sm" loading="lazy" />
+            <img src={g.src} alt={g.alt} width={g.w} height={g.h} className="h-auto w-full rounded-2xl" loading="lazy" />
             <figcaption className="mt-3 text-sm text-muted">{g.caption}</figcaption>
           </figure>
         ))}
@@ -311,7 +326,7 @@ const Impact = () => (
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col border-t border-paper/20 pt-5">
             <dt className="order-2 mt-2 text-paper/70">{s.label}</dt>
-            <dd className="order-1 font-display text-4xl font-semibold text-flesh sm:text-5xl">{s.value}</dd>
+            <dd className="order-1 font-display text-4xl font-semibold text-lime sm:text-5xl">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -319,65 +334,113 @@ const Impact = () => (
   </section>
 );
 
-/* ---------- Testimonials ---------- */
+/* ---------- Testimonials (framed card, after avocado.ke) ---------- */
 
 const Testimonials = () => {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const t = testimonials[index];
-  const go = (step) => setIndex((i) => (i + step + testimonials.length) % testimonials.length);
+
+  // Move to the next quote every 7 seconds, unless the visitor is hovering or has reduced motion on.
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % testimonials.length), 7000);
+    return () => clearInterval(id);
+  }, [paused]);
 
   return (
-    <section className="py-20 md:py-28">
-      <div className="container-page grid gap-10 md:grid-cols-12">
-        <h2 className="text-sm font-medium text-leaf md:col-span-3 md:pt-3 font-sans">What people say</h2>
+    <section className="py-20 md:py-28" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="container-page text-center">
+        <p className="font-display text-lg italic text-lime">Testimonials</p>
+        <h2 className="mt-2 text-4xl font-semibold sm:text-5xl">What our clients say</h2>
+        <div aria-hidden="true" className="mx-auto mt-6 flex w-48 items-center gap-3">
+          <span className="h-px flex-1 bg-lime" />
+          <span className="h-2 w-2 rounded-full bg-canopy-deep" />
+          <span className="h-px flex-1 bg-lime" />
+        </div>
 
-        <div className="md:col-span-9">
-          <div className="min-h-[15rem] sm:min-h-[13rem]" aria-live="polite">
+        <div className="mx-auto mt-12 max-w-4xl rounded-sm bg-lime p-4 sm:p-6">
+          <div className="flex min-h-[17rem] items-center justify-center bg-paper px-6 py-10 sm:min-h-[15rem] sm:px-14" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.figure
                 key={index}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
               >
-                <blockquote className="font-display text-2xl leading-snug text-ink sm:text-3xl lg:text-4xl lg:leading-tight">
-                  “{t.quote}”
-                </blockquote>
-                <figcaption className="mt-6">
-                  <span className="font-medium text-ink">{t.name}</span>
-                  <span className="text-muted">, {t.role}</span>
+                <blockquote className="text-lg leading-relaxed text-ink sm:text-xl">“{t.quote}”</blockquote>
+                <figcaption className="mt-7">
+                  <span className="block font-display text-2xl font-semibold text-ink">{t.name}</span>
+                  <span className="mt-1 block text-canopy">{t.role}</span>
                 </figcaption>
               </motion.figure>
             </AnimatePresence>
           </div>
+        </div>
 
-          <div className="mt-10 flex items-center gap-3">
+        <div className="mt-8 flex items-center justify-center gap-2" role="group" aria-label="Choose a testimonial">
+          {testimonials.map((q, i) => (
             <button
+              key={q.name}
               type="button"
-              onClick={() => go(-1)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-canopy transition-colors hover:border-canopy"
-              aria-label="Previous quote"
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-canopy transition-colors hover:border-canopy"
-              aria-label="Next quote"
-            >
-              <ArrowRight size={18} />
-            </button>
-            <p className="ml-2 text-sm text-muted">
-              {index + 1} of {testimonials.length}
-            </p>
-          </div>
+              onClick={() => setIndex(i)}
+              aria-label={`Show quote from ${q.name}`}
+              aria-current={i === index}
+              className={`h-3 rounded-full transition-all ${i === index ? "w-8 bg-canopy-deep" : "w-3 bg-lime hover:bg-canopy"}`}
+            />
+          ))}
         </div>
       </div>
     </section>
   );
 };
+
+/* ---------- Field videos (shown once videos are added in data/insights.js) ---------- */
+
+const FieldVideos = () => {
+  if (videos.length === 0) return null;
+  return (
+    <section className="bg-canopy-deep py-20 md:py-28">
+      <div className="container-page">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 className="text-4xl font-semibold text-paper sm:text-5xl md:col-span-7">From the field</h2>
+          <p className="max-w-md text-lg text-paper/75 md:col-span-5">Short videos from our nurseries and orchards.</p>
+        </div>
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {videos.slice(0, 3).map((v) => (
+            <VideoCard key={v.src} video={v} dark />
+          ))}
+        </div>
+        {videos.length > 3 && (
+          <Link to="/insights/updates" className="btn-lime mt-12">
+            More videos <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+};
+
+/* ---------- Latest updates (news cards, after Kakuzi) ---------- */
+
+const LatestUpdates = () => (
+  <section className="bg-cream py-20 md:py-28">
+    <div className="container-page">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="text-4xl font-semibold sm:text-5xl">Latest from plantED</h2>
+        <Link to="/insights/updates" className="link-underline inline-flex items-center gap-2">
+          All updates <ArrowRight size={16} />
+        </Link>
+      </div>
+      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {updates.slice(0, 3).map((u) => (
+          <UpdateCard key={u.slug} item={u} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 /* ---------- Clients ---------- */
 

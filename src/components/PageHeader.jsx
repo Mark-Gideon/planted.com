@@ -14,7 +14,7 @@ const PageHeader = ({ title, intro, image, imageAlt, caption, position = "center
           <img
             src={image}
             alt={imageAlt}
-            className="aspect-[16/10] w-full rounded-sm object-cover sm:aspect-[21/9]"
+            className="aspect-[16/10] w-full rounded-2xl object-cover sm:aspect-[21/9]"
             style={{ objectPosition: position }}
             fetchPriority="high"
           />
