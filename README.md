@@ -70,3 +70,19 @@ For many or long videos, upload them to YouTube instead and ask for an embed ver
 - Testimonials in a lime-framed card with dot navigation, as on avocado.ke.
 - New **Insights** menu with **Updates** (news cards and videos) and **Careers** pages, and a "Latest from plantED" news strip on the homepage, as on Kakuzi.
 - Gallery: the blurry aerial photo taken through a plane window was replaced.
+
+## v2.2 changes
+
+- Homepage hero: the new sunrise field photo fills the screen, with the text on a panel to one side (Kakuzi style) so the landscape stays visible.
+- Every inner page (About, Services, Projects, Contact, Updates, Careers) opens with a full-width photo banner and the title over it, like the original planted.co.ke.
+- About: "What drives us" is replaced by the three-part film series in `public/videos/`. Short silent previews loop on the page; pressing play opens the full film full screen, and it runs on to the next part (1 → 2 → 3 → 1) until closed. The team photo and the photo of two people walking were replaced with orchard photos.
+- New "Follow us on social media" section (WAO style) on the homepage, after the client list, and on the Contact page. The "Planning a new orchard…" band was removed from the homepage. Contact form made more compact.
+- Scrolling photo strips: Services (each photo tagged with its service), About and Projects. Hovering pauses them.
+
+### Social links
+Edit `socials` in `src/data/site.js`. Only links that are filled in show up.
+
+### Replacing the story films
+Swap the files in `public/videos/` (keep the same names), or edit `storyVideos` in `src/components/VideoStory.jsx`.
+The `_preview.mp4` files are 10-second silent clips that loop on the page. To make a new one with ffmpeg:
+`ffmpeg -ss 4 -t 10 -i input.mp4 -an -vf "scale=640:-2,fps=24" -c:v libx264 -crf 30 -movflags +faststart -pix_fmt yuv420p output_preview.mp4`
