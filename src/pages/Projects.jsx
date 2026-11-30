@@ -19,7 +19,6 @@ const strip = [
   { src: stCanopy, label: "Production", alt: "A productive orchard block" },
 ];
 import PageHeader from "../components/PageHeader";
-import CallToAction from "../components/CallToAction";
 import { projects } from "../data/content";
 
 const Projects = () => {
@@ -78,8 +77,6 @@ const Projects = () => {
         </div>
         <ImageStrip items={strip} seconds={75} reverse />
       </section>
-
-      <CallToAction title="Want to create impact together?" text="Tell us about your land or your programme and we'll take it from there." />
     </>
   );
 };

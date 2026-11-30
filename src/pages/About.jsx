@@ -14,7 +14,6 @@ import VideoStory from "../components/VideoStory";
 import edwardNursery from "../assets/images/edward-nursery.webp";
 import edward from "../assets/images/edward.webp";
 import PageHeader from "../components/PageHeader";
-import CallToAction from "../components/CallToAction";
 
 const strip = [
   { src: stRows, alt: "Long rows of avocado trees running to the hills" },
@@ -145,8 +144,6 @@ const About = () => {
       <section className="pb-20 md:pb-28">
         <ImageStrip items={strip} seconds={80} />
       </section>
-
-      <CallToAction />
     </>
   );
 };

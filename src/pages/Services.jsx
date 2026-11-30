@@ -18,7 +18,6 @@ import svSlices from "../assets/images/sv-slices.webp";
 import ImageStrip from "../components/ImageStrip";
 import fieldRows from "../assets/images/field-rows.webp";
 import PageHeader from "../components/PageHeader";
-import CallToAction from "../components/CallToAction";
 import { services } from "../data/content";
 
 // Photos for the scrolling strip, each tagged with the service it shows.
@@ -48,7 +47,8 @@ const Services = () => {
         title="Services"
         intro="Support for every part of an orchard, from choosing the site to selling the fruit."
         image={headerImage}
-        imageAlt="Rows of avocado trees stretching toward the hills"
+        imageAlt="Grafted avocado seedlings growing in a plantED nursery"
+        position="center 28%"
       />
 
       <section className="py-20 md:py-28">
@@ -94,8 +94,6 @@ const Services = () => {
         </div>
         <ImageStrip items={strip} seconds={110} height="h-80 sm:h-96" />
       </section>
-
-      <CallToAction title="Ready to get started?" text="Let's talk about what your farm needs and where we can help." />
     </>
   );
 };

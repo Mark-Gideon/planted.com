@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import CallToAction from "../components/CallToAction";
 import PageHeader from "../components/PageHeader";
 import banner from "../assets/images/banner-updates.webp";
 import VideoCard from "../components/VideoCard";
@@ -61,8 +60,6 @@ const Updates = () => (
         </div>
       </div>
     </section>
-
-    <CallToAction />
   </>
 );
 

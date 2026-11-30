@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
-import heroImage from "../assets/images/hero-field.webp";
+import heroImage from "../assets/images/hero-home.webp";
 import edward from "../assets/images/edward.webp";
 import stageNursery from "../assets/images/stage-nursery.webp";
 import stagePlanting from "../assets/images/stage-planting.webp";
@@ -81,9 +81,9 @@ const Hero = () => (
   <section className="relative isolate flex min-h-[calc(100svh-80px)] min-h-[600px] items-end overflow-hidden bg-canopy-deep">
     <img
       src={heroImage}
-      alt="Rows of green crops stretching to a misty horizon at sunrise"
-      width="1920"
-      height="1080"
+      alt="A mature avocado orchard stretching to the horizon under a cloudy blue sky"
+      width="1600"
+      height="1200"
       className="absolute inset-0 -z-10 h-full w-full object-cover"
       fetchPriority="high"
     />
