@@ -86,3 +86,10 @@ Edit `socials` in `src/data/site.js`. Only links that are filled in show up.
 Swap the files in `public/videos/` (keep the same names), or edit `storyVideos` in `src/components/VideoStory.jsx`.
 The `_preview.mp4` files are 10-second silent clips that loop on the page. To make a new one with ffmpeg:
 `ffmpeg -ss 4 -t 10 -i input.mp4 -an -vf "scale=640:-2,fps=24" -c:v libx264 -crf 30 -movflags +faststart -pix_fmt yuv420p output_preview.mp4`
+
+## v2.3 changes
+
+- Homepage hero now uses plantED's own orchard photo (`hero-home.webp`, lightly sharpened and colour-balanced). The AI-generated image was removed.
+- Services banner uses the nursery photo (`banner-services.webp`).
+- The "Planning a new orchard…" band was removed from every page.
+- The story films were replaced with the new 720p versions (about 21 MB in total instead of 43 MB). The looping previews and poster frames were rebuilt from them.
